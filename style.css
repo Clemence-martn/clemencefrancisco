@@ -1,0 +1,737 @@
+/* =========================================================
+   DESIGN — change ces variables pour personnaliser le style
+   ========================================================= */
+:root {
+  --fond: #ffffff;          /* couleur de fond */
+  --texte: #111111;         /* couleur du texte */
+  --texte-doux: #888888;    /* texte secondaire */
+  --police: "Inter", Helvetica, Arial, sans-serif;
+  --taille-texte: 14px;
+  --marge: 40px;            /* marges sur les côtés */
+  --espace-photos: 24px;    /* espace entre les photos */
+  --colonnes: 3;            /* nombre de colonnes de la galerie */
+}
+
+/* Thème sombre : décommente pour l'activer
+:root { --fond: #0d0d0d; --texte: #f2f2f2; --texte-doux: #777; }
+*/
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--police);
+  font-size: var(--taille-texte);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+/* ---------- En-tête ---------- */
+.header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 40px;
+  padding: 28px var(--marge);
+  background: var(--fond);
+}
+.logo { font-weight: 500; text-transform: uppercase; letter-spacing: 0.15em; }
+.logo small { display: block; font-weight: 300; color: var(--texte-doux); text-transform: none; letter-spacing: 0.02em; }
+.nav { display: flex; gap: 28px; }
+.nav a { color: var(--texte-doux); transition: color .2s; }
+.nav a:hover, .nav a.active { color: var(--texte); }
+.menu-btn { display: none; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; }
+
+main { padding: 20px var(--marge) 80px; min-height: 70vh; }
+
+/* ---------- Accueil : liste des séries ---------- */
+.series-list {
+  display: grid;
+  grid-template-columns: repeat(var(--colonnes), 1fr);
+  gap: calc(var(--espace-photos) * 2) var(--espace-photos);
+}
+.series-card { cursor: pointer; }
+.series-card .cover { overflow: hidden; aspect-ratio: 4 / 5; background: #f0f0f0; }
+.series-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease, opacity .4s; }
+.series-card:hover img { transform: scale(1.03); }
+.series-card .meta { display: flex; justify-content: space-between; margin-top: 10px; }
+.series-card .meta span:last-child { color: var(--texte-doux); }
+
+/* ---------- Page d'une série ---------- */
+.series-head { max-width: 560px; margin-bottom: 48px; }
+.series-head h1 { font-size: 1em; font-weight: 500; text-transform: uppercase; letter-spacing: .15em; }
+.series-head p { color: var(--texte-doux); margin-top: 6px; }
+
+.gallery { columns: var(--colonnes); column-gap: var(--espace-photos); }
+.gallery figure { break-inside: avoid; margin-bottom: var(--espace-photos); }
+.gallery figcaption { margin-top: 8px; color: var(--texte-doux); font-style: italic; }
+.gallery img {
+  width: 100%; cursor: zoom-in;
+  opacity: 0; transition: opacity .6s ease;
+}
+.gallery img.loaded, .series-card img.loaded { opacity: 1; }
+
+.series-nav { display: flex; justify-content: space-between; margin-top: 40px; color: var(--texte-doux); }
+.series-nav a:hover { color: var(--texte); }
+
+/* ---------- À propos / Contact ---------- */
+.text-page { max-width: 560px; }
+.text-page p { margin-bottom: 1.4em; white-space: pre-line; }
+.text-page .label { color: var(--texte-doux); display: block; margin-bottom: 4px; }
+.text-page a { border-bottom: 1px solid currentColor; }
+
+/* À propos : photo timbre à gauche, texte à droite */
+.about { display: flex; align-items: flex-start; gap: 48px; }
+.about .timbre {
+  flex: 0 0 auto;
+  width: 260px;              /* taille de la photo, cadre compris */
+  padding: 1cm;              /* contour blanc de 1 cm */
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,.18), 0 6px 20px rgba(0,0,0,.08); /* rend le cadre visible sur fond blanc */
+}
+.about .timbre img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+@media (max-width: 700px) {
+  .about { flex-direction: column; gap: 28px; }
+}
+
+/* ---------- Pied de page ---------- */
+.footer { padding: 30px var(--marge); color: var(--texte-doux); font-size: 12px; }
+
+/* ---------- Visionneuse ---------- */
+.lightbox {
+  position: fixed; inset: 0; z-index: 100;
+  background: var(--fond);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+.lightbox.open { opacity: 1; pointer-events: auto; }
+.lightbox img { max-width: 86vw; max-height: 86vh; object-fit: contain; }
+.lightbox button {
+  position: absolute; background: none; border: 0; color: var(--texte);
+  font: 300 36px/1 var(--police); cursor: pointer; padding: 20px;
+}
+.lb-close { top: 10px; right: 20px; }
+.lb-prev { left: 10px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 10px; top: 50%; transform: translateY(-50%); }
+.lb-count { position: absolute; bottom: 24px; color: var(--texte-doux); }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 800px) {
+  :root { --marge: 20px; --colonnes: 1; }
+  .menu-btn { display: block; }
+  .nav { display: none; position: absolute; top: 100%; left: 0; right: 0;
+         flex-direction: column; gap: 14px; padding: 10px var(--marge) 24px; background: var(--fond); }
+  .nav.open { display: flex; }
+  .lightbox button.lb-prev, .lightbox button.lb-next { display: none; }
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+  :root { --colonnes: 2; }
+}
+
+/* Liens dans les descriptions de séries */
+.series-head p a { color: var(--texte); border-bottom: 1px solid currentColor; }
+.series-head p a:hover { opacity: .6; }
+
+/* ---------- Disposition en rangées (option "disposition" dans config.js) ---------- */
+.rows { display: flex; flex-direction: column; gap: 100px; }   /* espace entre les rangées */
+.row { display: grid; gap: var(--espace-photos); align-items: start; }
+.row-2 { display: flex; }   /* deux photos, même hauteur */
+.row-2 figure { flex: 1 1 0; min-width: 0; }
+.row-1 figure { display: flex; flex-direction: column; align-items: center; }
+.row-1 img { width: auto; max-width: 100%; max-height: 92vh; }  /* seule en grand */
+.row-2 img { width: 100%; }
+.rows img { cursor: zoom-in; opacity: 0; transition: opacity .6s ease; }
+.rows img.loaded { opacity: 1; }
+.rows figcaption { margin-top: 8px; color: var(--texte-doux); font-style: italic; align-self: flex-start; }
+.row-1 figcaption { align-self: center; }
+@media (max-width: 800px) {
+  .rows { gap: 50px; }
+  .row-2 { flex-direction: column; }
+  .row-2 figure { flex: none !important; }
+}
+
+/* ---------- Texte d’introduction d’une série (option "texte" dans config.js) ---------- */
+.series-text {
+  --rouille: #b0533d;   /* titres « Dictons… », « Hideuse… » */
+  --rouge: #a8261e;     /* « Mais dans l’intime… » */
+  --rose: #e2668c;      /* « Moi objet » */
+  max-width: 640px;
+  margin: 0 auto 100px;
+  text-align: center;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;      /* taille de base */
+  line-height: 1.75;
+  color: #222;
+}
+.series-text p { margin-bottom: 12px; }
+.series-text hr { width: 70px; margin: 22px auto; border: 0; border-top: 1px solid #d8cfc4; }
+.series-text .t-titre { color: var(--rouille); font-weight: bold; margin-bottom: 2px; }
+/* tout le poème sur la logique du début : même taille, une seule couleur (le rouge des titres), le reste gris */
+.series-text .t-intime { color: var(--rouille); font-weight: bold; }
+.series-text .t-question { }
+.series-text .t-italique { font-style: italic; }
+.series-text .t-hideuse { color: var(--rouille); font-weight: bold; }
+.series-text .t-objet { color: var(--rouille); font-weight: bold; }
+
+/* ---------- Menu déroulant « Travaux » ---------- */
+.dropdown { position: relative; }
+.dd-btn {
+  background: none; border: 0; padding: 0; cursor: pointer;
+  font: inherit; letter-spacing: inherit; color: var(--texte-doux); transition: color .2s;
+}
+.dd-btn:hover, .dd-btn.active, .dropdown.open .dd-btn { color: var(--texte); }
+.dd-btn::after { content: " +"; }
+.dropdown.open .dd-btn::after { content: " −"; }
+.dd-menu {
+  position: absolute; top: calc(100% + 12px); left: -16px;
+  display: flex; flex-direction: column; gap: 10px;
+  min-width: 240px; padding: 14px 16px;
+  background: var(--fond);
+  opacity: 0; visibility: hidden; transform: translateY(-4px);
+  transition: opacity .2s, transform .2s, visibility .2s;
+}
+.dropdown.open .dd-menu { opacity: 1; visibility: visible; transform: none; }
+.dd-menu a { white-space: nowrap; }
+
+@media (max-width: 800px) {
+  .dd-menu { position: static; min-width: 0; padding: 10px 0 0 14px; display: none; transform: none; }
+  .dropdown.open .dd-menu { display: flex; }
+}
+
+/* Photo moyenne décalée : disposition "gauche" ou "droite" */
+.row-gauche figure, .row-droite figure { width: 62%; }
+.row-gauche figure { margin-right: auto; }
+.row-droite figure { margin-left: auto; }
+.row-gauche figcaption, .row-droite figcaption { align-self: flex-start; }
+@media (max-width: 800px) { .row-gauche figure, .row-droite figure { width: 100%; } }
+
+/* ---------- Photos seules en TRÈS grand (les plus puissantes) ---------- */
+/* La rangée sort des marges pour pouvoir utiliser toute la largeur */
+.row-1:not(.row-gauche):not(.row-droite) { margin: 0 calc(-1 * var(--marge)); }
+/* La photo prend presque tout l’écran mais reste visible en entier (sous l’en-tête) */
+.row-1:not(.row-gauche):not(.row-droite) img {
+  width: auto; height: auto;
+  max-width: calc(100vw - 40px);
+  max-height: calc(100vh - 120px);
+}
+.row-1:not(.row-gauche):not(.row-droite) figcaption { padding: 0 var(--marge); }
+
+/* ---------- Page About ---------- */
+.about-titre { font-size: 22px; font-weight: 500; letter-spacing: .04em; margin-bottom: 24px; }
+.about-titre .who { color: #2f4f9e; }   /* bleu (un peu plus clair) */
+.about-titre .how { color: #e0218a; }   /* rose fuchsia */
+.about-text p {
+  white-space: normal;
+  text-align: justify;
+  hyphens: auto;
+  font-weight: 500;                     /* un peu plus gras */
+}
+
+/* Police de la page About uniquement : Cochin (installée sur Mac / iPhone), Georgia ailleurs */
+.about-text, .about-text p {
+  font-family: Cochin, Georgia, serif;
+  font-size: 18px;
+  letter-spacing: 0;
+}
+.about-text .about-titre { font-size: 24px; }
+
+/* Bouton Instagram : tout en bas à droite de la page About (dans le pied de page) */
+.footer { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+/* Bouton Instagram : carré rose pâle avec l’icône */
+.btn-insta {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 54px; height: 54px; border-radius: 0;
+  background: #f8d7e3;                 /* rose pâle */
+  transition: background .2s, transform .2s;
+}
+.btn-insta svg { width: 28px; height: 28px; fill: none; stroke: #c2185b; stroke-width: 1.8; }
+.btn-insta svg .point { fill: #c2185b; stroke: none; }
+.btn-insta:hover { background: #f3c1d3; transform: translateY(-2px); }
+
+
+/* Boutons du bas de la page About : email (bleu) + Instagram (rose) */
+.boutons { display: flex; gap: 12px; }
+.btn-mail {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 54px; height: 54px; border-radius: 0;
+  background: #d6e2f7;                 /* bleu clair */
+  transition: background .2s, transform .2s;
+}
+.btn-mail svg { width: 28px; height: 28px; fill: none; stroke: #2f4f9e; stroke-width: 1.8; stroke-linejoin: round; }
+.btn-mail:hover { background: #c3d4f2; transform: translateY(-2px); }
+
+/* ---------- Page Contact : titre + petit encadré ---------- */
+.contact-titre {
+  font-size: 15px; font-weight: 600;   /* titre en gras */
+  text-transform: uppercase; letter-spacing: .18em;
+  margin-bottom: 18px;
+}
+.contact-encadre {
+  border: 3mm solid #e0218a;   /* trait rose fuchsia de 0,3 cm, comme « How? » */
+  padding: 14px 18px;
+  margin-bottom: 36px;
+  max-width: 1000px;            /* encadré bien large */
+  padding: 22px 28px;
+  color: #444;
+}
+.contact-page { max-width: none;   /* la page Contact peut utiliser toute la largeur */
+  display: flex; flex-direction: column; min-height: calc(100vh - 195px); margin-bottom: -70px; }
+.contact-liens { margin-top: auto; padding-top: 40px; }   /* email + insta tout en bas de la page */
+.contact-liens p { margin-bottom: 6px; }
+.contact-titre .excl { margin-left: .4em; letter-spacing: .2em; }   /* points d'exclamation espacés */
+.contact-label { color: #b5b5b5; font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: .12em; }   /* « EMAIL : » « INSTA : » */
+/* Second petit encadré blanc sous le cadre rose : « Contact me » puis la photo */
+.contact-encadre p { margin-bottom: 0; }
+.contact-me-carre { max-width: 480px; }
+.contact-me-carre .contact-me {
+  display: block; border: 0;
+  color: #e0218a; font-weight: 600; text-transform: uppercase; letter-spacing: .15em; font-size: 13px;
+  margin-bottom: 16px;
+}
+.contact-me-carre .contact-me:hover { opacity: .7; }
+.contact-me-photo { display: block; width: 100%; }
+/* « Contact me » à gauche, l'email cliquable en face à droite */
+.contact-me-ligne { display: flex; justify-content: flex-start; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.contact-me-carre .contact-me-ligne .contact-me { margin-bottom: 0; }
+.contact-me-email { font-size: 13px; }
+/* Deux petits oiseaux roses en haut à droite du petit cadre « Contact me » */
+.contact-encadre { position: relative; }
+.oiseaux { position: absolute; top: 8px; right: 14px; display: flex; align-items: flex-start; gap: 4px; }
+.oiseau { fill: #e0218a; stroke: #e0218a; stroke-width: 0; }
+.oiseau path[fill="none"] { stroke-width: 1.2; }
+.oiseau.grand { width: 26px; height: 20px; margin-top: 8px; transform: rotate(-6deg); }
+.oiseau.petit { width: 18px; height: 14px; transform: rotate(4deg); }
+/* Stickers de mouette (détourée de ta photo) à la place des oiseaux roses */
+.sticker {
+  display: block; height: auto;
+  /* petite ombre pour que la mouette blanche se détache du fond blanc (sans contour blanc) */
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.25));
+}
+.sticker.grand { width: 30px; transform: rotate(-8deg); margin-top: 0; }
+.sticker.petit { width: 20px; transform: rotate(10deg) scaleX(-1); }
+.contact-me-carre .oiseaux { top: -2px; }
+/* Fin contour coloré autour de chaque mouette */
+.sticker.grand { filter: drop-shadow(1px 0 0 #e6ff00) drop-shadow(-1px 0 0 #e6ff00) drop-shadow(0 1px 0 #e6ff00) drop-shadow(0 -1px 0 #e6ff00); }   /* jaune fluo */
+.sticker.petit { filter: drop-shadow(1px 0 0 #e6ff00) drop-shadow(-1px 0 0 #e6ff00) drop-shadow(0 1px 0 #e6ff00) drop-shadow(0 -1px 0 #e6ff00); }   /* jaune fluo */
+/* Cadre « CONTACT ME » + cadre Instagram côte à côte */
+.contact-rangee { display: flex; gap: 24px; align-items: stretch; max-width: 1000px; }
+.contact-rangee .contact-me-carre { flex: 0 1 480px; }
+.insta-carre { flex: 1 1 200px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 12px; padding: 0 28px 22px; margin-top: -6px; }
+.insta-titre { color: #e0218a; font-weight: 600; text-transform: uppercase; letter-spacing: .15em; font-size: 13px; }
+.insta-icone { display: block; width: 140px; max-width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+.insta-carre a { border: 0; }
+.insta-carre a.insta-lien { font-size: 13px; border-bottom: 1px solid currentColor; }
+.insta-carre a:hover { opacity: .75; }
+@media (max-width: 560px) { .contact-rangee { flex-wrap: wrap; } }
+/* « INSTAGRAM » étiré exactement sur la largeur de la vignette, puis @pseudo, puis la vignette */
+.insta-titre { width: 140px; max-width: 100%; display: flex; justify-content: space-between; letter-spacing: 0; }
+.insta-carre a.insta-lien { font-weight: 600; }   /* @clemenceonfilm en gras */
+/* Petit cadre carré autour de @clemenceonfilm + vignette : même épaisseur que les autres, rose plus clair */
+.insta-carre {
+  flex: none; align-self: flex-start; margin-top: 0;
+  border: 3mm solid #f7a8d4;            /* rose fuchsia, trois tons plus clair */
+  padding: 16px 32px;                   /* marges réglées pour un cadre carré */
+  gap: 10px;
+}
+/* Le cadre « CONTACT ME » garde toujours sa taille (480 px) ; c’est le cadre Instagram qui s’adapte, en restant carré */
+.contact-rangee .contact-me-carre { flex: none; width: min(480px, 100%); }
+.insta-carre { flex: 0 1 226px; min-width: 0; aspect-ratio: 1 / 1; padding: 12px; justify-content: center; position: relative; }
+/* @clemenceonfilm posé sur le bord du haut du cadre, comme une étiquette */
+.insta-carre a.insta-lien { position: absolute; top: -0.85em; left: 50%; transform: translateX(-50%);
+  background: var(--fond); padding: 0 6px; white-space: nowrap; }
+/* la vignette remplit l’intérieur du carré, bien au centre */
+.insta-carre > a:not(.insta-lien) { display: block; width: 100%; }
+.insta-icone { width: 100%; max-width: none; }
+.contact-me-carre .contact-me-ligne { padding-right: 56px; }   /* place pour les mouettes : l’email passe dessous si besoin */
+/* Colonne Instagram : le carré, puis une petite étiquette jaune pâle dessous */
+.insta-colonne { flex: 0 1 226px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.insta-colonne .insta-carre { flex: none; width: 100%; }
+.insta-etiquette {
+  display: inline-block;
+  background: #fbff66;                  /* jaune fluo pâle et flashy, sans côté doré */
+  padding: 6px 12px;
+  font-size: 12px; font-weight: 600; letter-spacing: .04em;
+  color: #333; white-space: nowrap;
+  border: 0 !important;
+}
+.insta-etiquette:hover { background: #f5ff33; }
+/* L'étiquette fait exactement la largeur de la vignette (carré − bord − marge intérieure) */
+.insta-etiquette { box-sizing: border-box; width: calc(100% - 2 * (3mm + 12px)); text-align: center; white-space: normal; padding: 6px 4px; }
+.insta-etiquette { width: 100%; }   /* même largeur que le cadre rose clair */
+.insta-etiquette { font-weight: 500; }
+.insta-etiquette b { font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }   /* INSTAGRAM en gras et majuscules */
+/* Tout le bloc Instagram (cadre + vignette + étiquette) est cliquable */
+a.insta-colonne { border: 0 !important; color: inherit; cursor: pointer; }
+a.insta-colonne:hover .insta-carre { border-color: #f48dc6; }
+a.insta-colonne:hover .insta-etiquette { background: #f5ff33; }
+/* Bouton cloche « Subscribe » en bas à droite de la page Contact */
+.abonnement { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.abonnement-texte { display: flex; align-items: flex-end; gap: 2px; font-size: 12px; font-weight: 600; letter-spacing: .06em; margin-right: 22px; }
+.abonnement-fleche { width: 40px; height: 26px; fill: none; stroke: #111; stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; }   /* noir */
+.btn-cloche {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 54px; height: 54px;
+  background: #f7a8d4;                 /* même rose que le cadre de la photo du petit garçon */
+  border: 0 !important;
+  transition: background .2s, transform .2s;
+}
+.btn-cloche svg { width: 28px; height: 28px; fill: none; stroke: #c2185b; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.btn-cloche:hover { background: #f48dc6; transform: translateY(-2px); }
+.abonnement-fleche .plein { fill: #111; stroke: none; }
+/* Page Contact : tout tient sur un seul écran, sans défiler */
+.contact-page .contact-titre { margin-bottom: 10px; }
+.contact-page > .contact-encadre { margin-bottom: 20px; }
+.contact-rangee .contact-encadre { margin-bottom: 0; }
+.contact-me-carre .contact-me-ligne { margin-bottom: 12px; }
+.contact-me-photo { max-height: calc(100vh - 500px); min-height: 140px; width: auto; max-width: 100%; }
+body:has(.contact-page) .footer { padding-top: 12px; padding-bottom: 14px; }
+body:has(.contact-page) main { padding-bottom: 0; }
+.contact-page { min-height: calc(100vh - 230px); margin-bottom: 0; }
+.contact-page .contact-titre { font-weight: 700; font-size: 18px; }   /* LET’S TALK plus gras et un peu plus gros */
+/* Page About : encadré rose autour du texte (même style que les cadres de la page Contact) */
+.about-text { border: 1px solid transparent; padding: 24px 30px; }   /* cadre retiré, texte gardé à la même place */
+/* Page About : tout tient sur un seul écran, petits boutons compris */
+body:has(.about-page) main { padding-bottom: 16px; }
+body:has(.about-page) .footer { padding-top: 12px; padding-bottom: 14px; }
+body:has(.contact-page) { --fond: #fdf0f6; background: var(--fond); }   /* fond rose très pâle sur toute la page Contact */
+.contact-page .contact-titre { letter-spacing: .04em; }   /* lettres rapprochées dans chaque mot */
+.contact-titre .ponct { margin-left: .3em; }              /* le « ! » décollé du E de LINE */
+.contact-titre .ponct small { font-size: 1em; margin-left: .05em; }   /* « ? » juste après, taille normale */
+
+/* ---------- Choix de la langue (EN / FR / PT / ES) dans le menu ---------- */
+.dd-langue .dd-menu { left: auto; right: -16px; min-width: 150px; }
+.langue-choix {
+  background: none; border: 0; padding: 0; cursor: pointer; text-align: left;
+  font: inherit; letter-spacing: inherit; color: var(--texte-doux); white-space: nowrap;
+}
+.langue-choix b { font-weight: 600; display: inline-block; width: 2.2em; }
+.langue-choix:hover, .langue-choix.active { color: var(--texte); }
+@media (max-width: 800px) { .dd-langue .dd-menu { right: auto; } }
+/* Page About : pas de mots coupés, et le texte prend un peu plus de place vers la gauche */
+.about-text p { hyphens: manual; -webkit-hyphens: manual; }
+.about-text { padding-left: 10px; }
+
+/* La cloche se secoue à chaque arrivée sur la page Contact, pour inviter à s'abonner */
+.btn-cloche svg { transform-origin: 50% 8%; animation: cloche-secoue 1.2s ease-in-out .8s 2; }
+@keyframes cloche-secoue {
+  0%, 100% { transform: rotate(0); }
+  10% { transform: rotate(18deg); }
+  20% { transform: rotate(-16deg); }
+  30% { transform: rotate(13deg); }
+  40% { transform: rotate(-10deg); }
+  50% { transform: rotate(6deg); }
+  60% { transform: rotate(-3deg); }
+  70% { transform: rotate(0); }
+}
+@media (prefers-reduced-motion: reduce) { .btn-cloche svg { animation: none; } }
+
+/* Page Contact : souris qui clique, puis texte tapé à la machine */
+.tape { position: relative; }
+.tape-fantome { visibility: hidden; }            /* garde la place du texte complet : rien ne bouge */
+.tape-ecrit { position: absolute; inset: 0; }
+.tape-curseur {
+  display: inline-block; width: 1.5px; height: 1.05em; background: currentColor;
+  vertical-align: -0.15em; margin-left: 1px; animation: curseur-clignote 1s steps(1) infinite;
+}
+@keyframes curseur-clignote { 50% { opacity: 0; } }
+.contact-intro:not(.ecrit) .tape-curseur { visibility: hidden; }
+
+.souris {
+  position: absolute; left: 30px; top: 22px; width: 22px; height: 22px;
+  fill: #fff; stroke: #111; stroke-width: 1.3; stroke-linejoin: round;
+  opacity: 0; pointer-events: none; transform-origin: 5px 3px; z-index: 2;
+}
+.contact-intro.anime .souris { animation: souris-arrive 1.6s ease-out forwards; }
+@keyframes souris-arrive {
+  0%   { opacity: 0; transform: translate(260px, 70px); }
+  15%  { opacity: 1; }
+  55%  { opacity: 1; transform: translate(0, 0) scale(1); }
+  63%  { transform: translate(0, 0) scale(.78); }   /* clic */
+  71%  { transform: translate(0, 0) scale(1); }
+  88%  { opacity: 1; transform: translate(0, 0); }
+  100% { opacity: 0; transform: translate(6px, 8px); }
+}
+/* petit cercle du clic */
+.contact-intro::after {
+  content: ""; position: absolute; left: 22px; top: 14px; width: 18px; height: 18px;
+  border: 1.5px solid #e0218a; border-radius: 50%; opacity: 0; pointer-events: none;
+}
+.contact-intro.anime::after { animation: clic-onde .5s ease-out .95s; }
+@keyframes clic-onde { 0% { opacity: 1; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.8); } }
+
+/* Page About : « kitsch coloré » sélectionné, supprimé et réécrit en jaune fluo */
+.kitsch { position: relative; white-space: nowrap; }
+.k-lettre { white-space: pre; }                            /* lettres en ligne : même police, même espacement que le reste du texte */
+.k-lettre.choisi { background: #b3d7ff; }                  /* surlignage de sélection, comme sur un ordi */
+.k-lettre.supprime { display: none; }
+.k-curseur {
+  display: none; width: 1.5px; height: 1.05em; margin: 0 -.75px;
+  background: #111; vertical-align: -0.15em; animation: curseur-clignote 1s steps(1) infinite;
+}
+.k-curseur.visible { display: inline-block; }
+.kitsch.frappe .k-curseur { animation: none; }
+.k-souris { position: absolute; top: .15em; left: 0; width: 20px; height: 20px; opacity: 0; pointer-events: none; z-index: 2; }
+.k-souris svg { display: block; width: 100%; height: 100%; fill: #fff; stroke: #111; stroke-width: 1.3; stroke-linejoin: round; transform-origin: 5px 3px; }
+.k-onde { position: absolute; left: -4px; top: -6px; width: 18px; height: 18px; border: 1.5px solid #e0218a; border-radius: 50%; opacity: 0; }
+
+/* ---------- Boutique : cartes postales A5 ---------- */
+body:has(.shop-page) { --fond: #fdf0f6; background: var(--fond); }   /* même rose pâle que Contact */
+.nav .panier-nb { margin-left: 6px; vertical-align: 1px; }
+.panier-nb {
+  display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 9px; background: #e0218a; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 0;
+}
+.panier-nb[hidden] { display: none; }
+.shop-tete { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin: 10px 0 44px; }
+.shop-titre { font-size: 18px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 6px; }
+.shop-intro { color: #555; }
+.panier-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 0; cursor: pointer;
+  background: #fbff66; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+}
+.panier-btn:hover { background: #f5ff33; }
+.panier-btn svg { width: 18px; height: 18px; fill: none; stroke: #111; stroke-width: 1.6; stroke-linejoin: round; }
+.shop-serie { margin-bottom: 60px; }
+.shop-serie h2 { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 20px; }
+.cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 40px 30px; align-items: end; }
+.carte { display: flex; flex-direction: column; gap: 10px; }
+.carte-papier {                                   /* la carte : papier blanc au format A5 */
+  display: flex; aspect-ratio: 210 / 148; padding: 3.5%; background: #fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 8px 22px rgba(0,0,0,.08);
+  transition: transform .25s, box-shadow .25s;
+}
+.carte-papier.portrait { aspect-ratio: 148 / 210; }
+.carte-papier img { width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .4s; }
+.carte-papier img.loaded { opacity: 1; }
+.carte:hover .carte-papier { transform: translateY(-4px) rotate(-1deg); box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 14px 30px rgba(0,0,0,.14); }
+.carte figcaption { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; }
+.carte-nom { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.carte-prix { flex: none; color: #555; }
+.carte-ajout {
+  padding: 9px 8px; border: 1.5px solid #111; background: transparent; cursor: pointer;
+  font: inherit; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+}
+.carte-ajout:hover { background: #111; color: #fff; }
+.carte-ajout.dedans { background: #f7a8d4; border-color: #f7a8d4; color: #111; }
+.carte-ajout.pop { animation: ajout-pop .35s ease-out; }
+@keyframes ajout-pop { 40% { transform: scale(1.06); } }
+
+/* Le panier, qui s'ouvre sur le côté droit */
+.panier { position: fixed; inset: 0; z-index: 300; pointer-events: none; }
+.panier.open { pointer-events: auto; }
+.panier-fond { position: absolute; inset: 0; background: rgba(0,0,0,.25); opacity: 0; transition: opacity .3s; }
+.panier.open .panier-fond { opacity: 1; }
+.panier-boite {
+  position: absolute; top: 0; right: 0; bottom: 0; width: min(400px, 100%); background: #fff;
+  display: flex; flex-direction: column; transform: translateX(100%); transition: transform .35s ease;
+  box-shadow: -10px 0 30px rgba(0,0,0,.1);
+}
+.panier.open .panier-boite { transform: none; }
+.panier-tete { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 3mm solid #e0218a; }
+.panier-tete h2 { font-size: 15px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.panier-tete h2 span { font-weight: 400; }
+.panier-fermer { border: 0; background: none; font-size: 28px; line-height: 1; cursor: pointer; }
+.panier-liste { list-style: none; flex: 1; overflow: auto; padding: 6px 24px; }
+.panier-liste li { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid #eee; }
+.panier-liste img { flex: none; width: 64px; height: 64px; object-fit: cover; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.panier-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.panier-info b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.panier-info small { color: #777; font-size: 11px; }
+.quantite { display: inline-flex; align-items: center; width: max-content; margin-top: 5px; border: 1px solid #ccc; }
+.quantite button { width: 26px; height: 26px; border: 0; background: none; cursor: pointer; font: inherit; font-size: 15px; }
+.quantite button:hover { background: #fdf0f6; }
+.quantite span { min-width: 22px; text-align: center; font-size: 13px; }
+.panier-prix { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; font-size: 13px; font-weight: 600; }
+.retirer { border: 0; background: none; padding: 0; cursor: pointer; font: inherit; font-size: 11px; font-weight: 400; color: #888; text-decoration: underline; }
+.panier-pied { padding: 20px 24px 24px; border-top: 1px solid #eee; }
+.panier-total { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 16px; }
+.panier-commander {
+  display: block; padding: 14px; text-align: center; background: #e0218a; color: #fff;
+  font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+}
+.panier-commander:hover { background: #c2185b; }
+.panier-note { margin-top: 10px; text-align: center; font-size: 11px; color: #777; }
+.panier-vide { padding: 40px 24px; color: #777; }
+@media (max-width: 700px) { .shop-tete { flex-direction: column; align-items: flex-start; } .cartes { grid-template-columns: repeat(2, 1fr); gap: 28px 16px; } }
+/* cartes en hauteur : même grand côté que les cartes en largeur (même surface), pour une taille harmonieuse */
+.carte-papier.portrait { width: 70.7%; align-self: center; }
+
+/* Banho de Folhas : phrase sous le titre en gris, italique, plus petite */
+body[data-serie="banho-de-folhas"] .series-head p { font-style: italic; font-size: 12px; color: var(--texte-doux); }
+
+/* Boutique : choix Cartes postales / Tirages */
+.shop-choix { display: flex; border: 1.5px solid #111; }
+.shop-choix a { padding: 9px 16px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.shop-choix a + a { border-left: 1.5px solid #111; }
+.shop-choix a.actif { background: #111; color: #fff; }
+.shop-choix a:not(.actif):hover { background: #f7a8d4; }
+.shop-info { max-width: 640px; margin: -20px 0 10px; font-size: 12px; font-style: italic; color: #555; }
+/* tirage : la photo entière avec une fine marge blanche (pas de format A5) */
+.carte-papier.tirage-papier { aspect-ratio: auto; padding: 4%; }
+.carte-papier.tirage-papier img { height: auto; }
+.carte-papier.tirage-papier.portrait { aspect-ratio: auto; width: 66.7%; }
+.tirage-format {
+  -webkit-appearance: none; appearance: none; width: 100%; padding: 8px 28px 8px 10px; cursor: pointer;
+  border: 1px solid #bbb; border-radius: 0; background: #fff; font: inherit; font-size: 12px; color: #111;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23111' stroke-width='1.3'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; background-size: 10px 6px;
+}
+.tirage-format:hover { border-color: #111; }
+.tirage-indispo { padding: 9px 8px; border: 1px dashed #c9c9c9; text-align: center; font-size: 11px; font-style: italic; color: #888; }
+.tirage-indispo[hidden], .tirage-format[hidden], .carte-ajout[hidden], .carte-prix[hidden] { display: none; }
+
+/* Fenêtre « Écrivez-moi » : formulaire de message (remplace l'adresse email) */
+.fenetre { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 20px; pointer-events: none; }
+.fenetre.open { pointer-events: auto; }
+.fenetre-fond { position: absolute; inset: 0; background: rgba(0,0,0,.25); opacity: 0; transition: opacity .25s; }
+.fenetre.open .fenetre-fond { opacity: 1; }
+.fenetre-boite {
+  position: relative; width: min(460px, 100%); max-height: calc(100vh - 40px); overflow: auto;
+  display: flex; flex-direction: column; gap: 14px; padding: 22px 26px 24px;
+  background: #fff; border: 3mm solid #e0218a;
+  opacity: 0; transform: translateY(12px); transition: opacity .25s, transform .25s;
+}
+.fenetre.open .fenetre-boite { opacity: 1; transform: none; }
+.fenetre-tete { display: flex; justify-content: space-between; align-items: center; }
+.fenetre-tete h2 { font-size: 15px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.fenetre-boite label { display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #555; }
+.fenetre-boite input, .fenetre-boite textarea {
+  width: 100%; padding: 9px 10px; border: 1px solid #bbb; border-radius: 0; background: #fff;
+  font: inherit; font-size: 14px; letter-spacing: normal; text-transform: none; color: #111; resize: vertical;
+}
+.fenetre-boite input:focus, .fenetre-boite textarea:focus { outline: none; border-color: #e0218a; }
+.fenetre-commande { margin: 0; padding: 10px 12px; background: #fdf0f6; font: inherit; font-size: 12px; line-height: 1.6; white-space: pre-wrap; }
+.fenetre-piege { position: absolute; left: -9999px; }      /* piège à robots, invisible */
+.fenetre-retour { font-size: 12px; color: #c2185b; }
+.fenetre-retour:empty { display: none; }
+.fenetre-retour a { text-decoration: underline; }
+.fenetre-merci { font-size: 14px; padding: 6px 0 4px; }
+button.panier-commander { width: 100%; border: 0; cursor: pointer; font-family: inherit; }
+button.panier-commander:disabled { opacity: .6; cursor: wait; }
+
+/* Photos : pas de glisser-déposer ni de menu « Enregistrer » au doigt sur iPhone */
+img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+/* Panier : sous-total, livraison, paiement Stripe */
+.panier-ligne { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; color: #555; margin-bottom: 8px; }
+.panier-zone { margin-left: 6px; padding: 3px 6px; border: 1px solid #bbb; border-radius: 0; background: #fff; font: inherit; font-size: 12px; }
+.panier-erreur { margin-top: 8px; font-size: 12px; color: #c2185b; text-align: center; }
+.panier-erreur:empty { display: none; }
+.panier-lien { display: block; margin: 8px auto 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: 11px; color: #777; text-decoration: underline; }
+.panier-lien:hover { color: #111; }
+.merci-retour { display: inline-block; margin-top: 20px; font-size: 13px; border-bottom: 1px solid currentColor; }
+
+/* Page Mentions légales & CGV */
+.legal-page { max-width: 760px; padding-bottom: 40px; }
+.legal-page .contact-titre { margin-bottom: 4px; }
+.legal-maj, .legal-langue { font-size: 12px; color: #777; font-style: italic; margin-bottom: 24px; }
+.legal-page h2 { font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin: 34px 0 12px; padding-top: 14px; border-top: 3px solid #e0218a; }
+.legal-page h3 { font-size: 13px; font-weight: 700; margin: 20px 0 6px; }
+.legal-page p, .legal-page li { font-size: 13px; line-height: 1.7; margin-bottom: 10px; }
+.legal-page ul { padding-left: 18px; margin-bottom: 10px; }
+.legal-encadre { padding: 12px 16px; background: #fdf0f6; }
+.a-completer { background: #fbff66; padding: 0 4px; font-weight: 600; }
+.lien-legal { border-bottom: 1px solid currentColor; }
+.lien-legal:hover, .panier-note a:hover { opacity: .6; }
+.panier-note a { text-decoration: underline; }
+.legal-page p, .legal-page li { white-space: normal; }
+.legal-tel { border: 0; background: none; padding: 0; font: inherit; color: #e0218a; text-decoration: underline; cursor: pointer; }
+
+/* Page Mentions légales & CGV : sans mise en forme, tout en petit gris ; titres droits, texte en italique */
+.legal-page, .legal-page * { color: #8a8a8a; }
+.legal-page p, .legal-page li, .legal-page .legal-maj, .legal-page .legal-langue { font-size: 12px; font-style: italic; line-height: 1.7; }
+.legal-page h1.contact-titre, .legal-page h2, .legal-page h3 {
+  font-size: 12px; font-style: normal; font-weight: 500; text-transform: none; letter-spacing: normal;
+  border: 0; padding: 0; text-decoration: none;
+}
+.legal-page h1.contact-titre { font-size: 13px; margin: 0 0 4px; }
+.legal-page h2 { margin: 26px 0 8px; }
+.legal-page h3 { margin: 16px 0 4px; }
+.legal-page b { font-weight: inherit; }
+.legal-page .legal-encadre { background: none; padding: 0; }
+.legal-page .legal-maj { margin-bottom: 18px; }
+.legal-page a, .legal-page .legal-tel { color: #8a8a8a; font-style: italic; text-decoration: underline; border: 0; }
+
+/* Version ordinateur : moins de blanc entre les rangées, et deux photos côte à côte
+   toujours entières à l'écran (centrées, jamais plus hautes que l'écran) */
+@media (min-width: 801px) {
+  .rows { gap: 64px; }
+  .row-2 {
+    width: 100%; margin-left: auto; margin-right: auto;
+    max-width: calc((100vh - 140px) * var(--ratio, 100) + var(--espace-photos));
+  }
+}
+
+/* Version ordinateur : rangées justifiées (voir justifierSerie dans script.js) */
+@media (min-width: 801px) {
+  .rows.justifie { gap: 16px; }
+  .rangee-ordi { display: flex; gap: 16px; margin: 0 auto; max-width: 100%; }
+  .rangee-ordi figure { min-width: 0; margin: 0; }
+  .rangee-ordi img, .intro-ordi img { display: block; width: 100%; height: auto; max-width: none; max-height: none; }
+  .rangee-ordi figcaption, .intro-ordi figcaption { margin-top: 6px; font-size: 12px; }
+  .intro-ordi { display: flex; align-items: center; justify-content: center; gap: 56px; margin-bottom: 16px; }
+  .intro-ordi .series-text { flex: 0 1 560px; margin: 0; }
+  .intro-ordi figure { flex: none; margin: 0; }
+}
+/* Série « une par une » (Banho de Folhas) : sur téléphone aussi, chaque photo seule en grand */
+@media (max-width: 800px) {
+  body[data-serie="banho-de-folhas"] .row-2 { flex-direction: column; }
+}
+
+/* Photo à côté du poème (ordinateur) : cadre marron très clair, un peu épais */
+@media (min-width: 801px) {
+  .intro-ordi figure { padding: 36px; background: #e8d9c5; }
+  .intro-ordi figcaption { margin-top: 8px; }
+}
+
+/* Poème entier collé à gauche, photo agrandie et centrée dans l'espace de droite (ordinateur) */
+@media (min-width: 801px) {
+  .intro-poeme { display: flex; align-items: center; gap: 40px; }
+  .intro-poeme .series-text { flex: 0 0 440px; margin: 0; max-width: none; text-align: left; font-size: 13px; }
+  .intro-poeme .series-text hr { margin: 18px 0; }
+  .intro-zone-photo { flex: 1 1 auto; min-width: 0; display: flex; justify-content: center; align-items: center; }
+}
+@media (min-width: 801px) and (max-width: 1300px) {
+  .intro-poeme .series-text { flex-basis: 420px; font-size: 12px; }
+}
+/* Photo en haut, à hauteur du titre de la série (le titre et le poème forment la colonne de gauche) */
+@media (min-width: 801px) {
+  .intro-poeme { align-items: flex-start; }
+  .intro-colonne { flex: 0 0 440px; min-width: 0; }
+  .intro-colonne .series-text { width: 100%; }
+  .intro-colonne .series-head { max-width: none; }
+  .intro-poeme .intro-zone-photo { align-items: flex-start; }
+}
+@media (min-width: 801px) and (max-width: 1300px) { .intro-colonne { flex-basis: 420px; } }
+/* Photo du poème : à peine plus haut et légèrement plus à droite */
+@media (min-width: 801px) { .intro-poeme .intro-zone-photo figure { transform: translate(20px, -24px); } }
+/* Cadre marron de la photo du poème : même épaisseur en bas qu'en haut (le titre de la photo passe sous le cadre) */
+@media (min-width: 801px) {
+  .intro-ordi figure { position: relative; }
+  .intro-ordi figcaption { position: absolute; left: 0; top: calc(100% + 8px); margin: 0; }
+}
+/* Titre de la photo du poème : dans la bande marron du bas, centré dans sa hauteur (le cadre garde 36 px partout) */
+@media (min-width: 801px) {
+  .intro-ordi figcaption { top: auto; bottom: 0; left: 36px; right: 36px; height: 36px; display: flex; align-items: center; }
+}
+
+/* « Moi objet » : en rose, même taille que le reste du poème */
+.series-text .t-objet { color: var(--rose); }
+
+/* Boutique sur iPhone (Safari) : la photo d'une carte ne peut jamais déborder ni grossir hors de sa carte
+   (Safari donne parfois aux images d'un bloc « flex » leur taille réelle : 3000 px, qui recouvraient toute la page) */
+.carte-papier { overflow: hidden; }
+.carte-papier img { min-width: 0; min-height: 0; max-width: 100%; max-height: 100%; }
+.carte-papier.tirage-papier img { max-height: none; }
+@media (hover: none) { .carte:hover .carte-papier { transform: none; } }   /* pas d'effet de survol bloqué au doigt */
+/* Cartes postales : la photo est posée « par-dessus » la carte, à sa taille exacte,
+   ce qui marche de la même façon sur tous les navigateurs (iPhone compris) */
+.carte-papier:not(.tirage-papier) { position: relative; padding: 0; }
+.carte-papier:not(.tirage-papier) img {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  box-sizing: border-box; padding: 3.5%; object-fit: contain;
+}
