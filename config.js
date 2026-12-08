@@ -6,7 +6,7 @@ const SITE = {
   nom: "Clémence Francisco Martin",
   sousTitre: "Photographer",
   // pas d’adresse email affichée : les messages passent par le formulaire du site (Web3Forms)
-  web3formsCle: "",   // clé « Access Key » reçue de web3forms.com (elle peut être visible, c’est prévu pour)
+  web3formsCle: "11cd1371-b890-44c9-9de8-1af9061fd250",   // clé « Access Key » reçue de web3forms.com (elle peut être visible, c’est prévu pour)
   instagram: "https://www.instagram.com/clemenceonfilm/",
 
   photoAbout: "images/about/portrait.jpg",   // photo timbre de la page À propos
